@@ -1,15 +1,15 @@
 {
-  "version": "1.7.002",
-  "updatedAt": "2026-11-19",
-  "snapshot": "updates/20261119-1.7.002",
+  "version": "1.8.002",
+  "updatedAt": "2026-12-10",
+  "snapshot": "updates/20261210-1.8.002",
   "counts": {
-    "cookies": 90,
+    "cookies": 91,
     "pets": 63
   },
   "files": {
-    "database/decoded/Cookies.json": "534b39a7d70c81d6114e80ac9b4e7b0d529c4452e5b923361689a2967ab4b48f",
+    "database/decoded/Cookies.json": "2771d587a8b0a389de1b8af58c7b272b81f1e92d0ce9d8f24ed2759c440d5bb9",
     "database/decoded/Pets.json": "e490aa74a9a3c5accd3fc1733149e2cec370c201c8ee2da28f1a2a78253e784d",
-    "database/decoded/Skills.json": "5edcebde981117d3f0dbfb29c405b4ac92140a75e3462ff2fe3cc1f26a223683",
+    "database/decoded/Skills.json": "6c196ff14ed25df83e4c4c54e0c4727b93aead05761783bd30717aec8df4256b",
     "database/decoded/Passives.json": "4def03bdb5bc5b5387937a5dbefe3e9d7344cd0c4ced7eda5c6dc70a39e1c668",
     "database/decoded/PetBattleTeamPassives.json": "6ec961efec9ffee6a5d67d6f0034d6076f51d049a8b5a7a0a73739fc9bcd98f7"
   },
@@ -354,6 +354,32 @@
       "image": {
         "source": "site/dist/assets/9770678927de72a2fe4087ae.webp",
         "sha256": "601944e5e132e9773e8325b800f7e07d8c4c58e40bff7828f5ee0402c39c7bbf"
+      }
+    },
+    {
+      "resourceKey": "cookie0060",
+      "names": {
+        "en": "Cinnamon Cookie",
+        "zh-Hant": "肉桂餅乾",
+        "ko": "시나몬맛 쿠키",
+        "ja": "シナモン味クッキー",
+        "th": "คุกกี้รสซินนามอน"
+      },
+      "rarity": "SSR",
+      "element": "Fire",
+      "role": "Ranged",
+      "grantedSynergies": [
+        "Duration"
+      ],
+      "receivedSynergies": [
+        "Multi-strike"
+      ],
+      "skillDescriptionEn": [
+        "Tosses cards at high-CRIT% allies to increase their CRIT DMG and grant Duration Synergy."
+      ],
+      "image": {
+        "source": "site/dist/assets/867ddd21ac07c54d63ad09f8.webp",
+        "sha256": "be2c02b470c3aae5ab6ec1af4a757be26632e67dd12ae34f348d995402dc481e"
       }
     }
   ],

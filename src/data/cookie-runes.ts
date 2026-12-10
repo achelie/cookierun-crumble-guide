@@ -130,6 +130,7 @@ const builds: Readonly<Record<string, Build>> = {
   cookie4028: damage,
   cookie0077: control,
   cookie4029: ["skillHealing", "cooldown", "reduction"],
+  cookie0060: teamBuff,
   chardonnay: teamBuff,
   cookie4014: ["shieldHealth", "summonAttack", "buffUptime"],
   cookie0672: damage,

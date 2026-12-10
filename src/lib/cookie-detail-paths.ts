@@ -93,6 +93,7 @@ const slugsById: Readonly<Record<string, string>> = {
   cookie4028: "healthy-bagel",
   cookie0077: "cucumber-cookie",
   cookie4029: "green-broccoli-giant",
+  cookie0060: "cinnamon-cookie",
 };
 
 const rankById = new Map(

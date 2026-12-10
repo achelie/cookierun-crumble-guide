@@ -12011,7 +12011,8 @@
     "Dreamcatcher's Night Sky Suncatcher": "追逐晨曦星光捕夢網",
     "Wave Drop": "海浪滴露",
     "Chain receivers gain Skill Amp": "獲得連鎖綜效的隊友技能增幅提升",
-    "Shields allies at the start of battle": "戰鬥開始時賦予我方餅乾護盾"
+    "Shields allies at the start of battle": "戰鬥開始時賦予我方餅乾護盾",
+    "Cinnamon Cookie": "肉桂餅乾"
   },
   "origins": {
     "0": "game-localization:DimensionStageSeason.SeasonName.2014075507",
@@ -24021,6 +24022,7 @@
     "Dreamcatcher's Night Sky Suncatcher": "rea-1.7.002:official-entity-name",
     "Wave Drop": "rea-1.7.002:official-entity-name",
     "Chain receivers gain Skill Amp": "rea-1.7.002:reviewed-effect-summary",
-    "Shields allies at the start of battle": "rea-1.7.002:reviewed-effect-summary"
+    "Shields allies at the start of battle": "rea-1.7.002:reviewed-effect-summary",
+    "Cinnamon Cookie": "rea-1.8.002:official-entity-name"
   }
 }

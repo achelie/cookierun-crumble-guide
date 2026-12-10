@@ -71,6 +71,7 @@ describe("cookie catalog", () => {
     expect(cookies.find(({ id }) => id === "cookie0677")?.buffs).toEqual(["Crowd Control Removal", "Healing"]);
     expect(cookies.find(({ id }) => id === "cookie0673")?.buffs).toEqual(["DEF Down"]);
     expect(cookies.find(({ id }) => id === "cookie0675")?.buffs).toEqual(["Move Speed Down", "ATK Down"]);
+    expect(cookies.find(({ id }) => id === "cookie0060")?.buffs).toEqual(["CRIT DMG Up"]);
   });
 
   it("ships every referenced game image locally", () => {

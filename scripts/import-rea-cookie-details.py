@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
 IMAGE_DIR = PUBLIC / "images/cookie-details"
 LOCALES = ("en", "ja", "ko", "th", "zh-Hant")
-SOURCE_VERSION = "1.7.002"
+SOURCE_VERSION = "1.8.002"
 
 PROMOTION_STATS = (
     ("gradeAttackPointIncreaseMultiplier", "baseAttackPoint", 100, "%"),

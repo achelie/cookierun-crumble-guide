@@ -12013,7 +12013,8 @@
     "Dreamcatcher's Night Sky Suncatcher": "ดรีมแคตเชอร์แสงดาว ซันแคตเชอร์แสงแห่งอรุณ",
     "Wave Drop": "หยดคลื่น",
     "Chain receivers gain Skill Amp": "เพิ่มขยายสกิลให้เพื่อนร่วมทีมที่ได้รับซินเนอร์จี้ผูกมัด",
-    "Shields allies at the start of battle": "มอบเกราะป้องกันให้เพื่อนร่วมทีมเมื่อเริ่มการต่อสู้"
+    "Shields allies at the start of battle": "มอบเกราะป้องกันให้เพื่อนร่วมทีมเมื่อเริ่มการต่อสู้",
+    "Cinnamon Cookie": "คุกกี้รสซินนามอน"
   },
   "origins": {
     "0": "game-localization:DimensionStageSeason.SeasonName.2014075507",
@@ -24025,6 +24026,7 @@
     "Dreamcatcher's Night Sky Suncatcher": "rea-1.7.002:official-entity-name",
     "Wave Drop": "rea-1.7.002:official-entity-name",
     "Chain receivers gain Skill Amp": "rea-1.7.002:reviewed-effect-summary",
-    "Shields allies at the start of battle": "rea-1.7.002:reviewed-effect-summary"
+    "Shields allies at the start of battle": "rea-1.7.002:reviewed-effect-summary",
+    "Cinnamon Cookie": "rea-1.8.002:official-entity-name"
   }
 }

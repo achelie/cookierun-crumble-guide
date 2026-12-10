@@ -1993,14 +1993,14 @@
   "Bubble": "バブル",
   "Flowercopter": "フラワーコプター",
   "Browse all 63 CookieRun: Crumble Pets with rarity, companion effects, images, search, and filters for faster team planning.": "レアリティ、コンパニオン効果、画像、検索、フィルター機能付きで、クッキーラン：クランブル全63種類のペットを素早くチーム編成に活用できます。",
-  "Browse all 90 CookieRun: Crumble Cookies with rarity, element, role, Granted and Received Synergy, buffs, images, search, and filters.": "レアリティ、属性、役割、付与／受領シナジー、バフ、画像、検索、フィルター機能付きで、クッキーラン：クランブル全90種類のクッキーを閲覧できます。",
-  "CookieRun: Crumble Cookies List | All 90 Cookies": "クッキーラン：クランブル クッキー一覧｜全90体",
+  "Browse all 91 CookieRun: Crumble Cookies with rarity, element, role, Granted and Received Synergy, buffs, images, search, and filters.": "レアリティ、属性、役割、付与／受領シナジー、バフ、画像、検索、フィルター機能付きで、クッキーラン：クランブル全91種類のクッキーを閲覧できます。",
+  "CookieRun: Crumble Cookies List | All 91 Cookies": "クッキーラン：クランブル クッキー一覧｜全91体",
   "CookieRun: Crumble Pets List | All 63 Pet Effects": "クッキーラン：クランブル ペット一覧｜全63種類のペット効果",
-  "CookieRun: Crumble guide with the latest tier list, all 90 Cookies, 63 Pets, best teams, active codes, beginner tips, and free team-building tools.": "クッキーラン：クランブル ガイド：最新最強ランキング、全90体のクッキー、63匹のペット、最強チーム、有効なコード、初心者向けヒント、無料チームビルドツールを網羅",
-  "Drag all 90 Cookies from S to D, load the current ranking, and download the result.": "全90体のクッキーをS～Dへ動かし、現在のランキングを読み込み、結果をダウンロードできます。",
-  "Make a free CookieRun: Crumble tier list. Drag all 90 Cookies from S to D, load the current ranking, share the URL, and download a PNG.": "無料のクッキーラン：クランブル最強ランキングを作成しましょう。S～Dランクまでの全90体のクッキーをドラッグ＆ドロップし、現在のランキングを読み込み、URLを共有、PNGをダウンロードできます。",
+  "CookieRun: Crumble guide with the latest tier list, all 91 Cookies, 63 Pets, best teams, active codes, beginner tips, and free team-building tools.": "クッキーラン：クランブル ガイド：最新最強ランキング、全91体のクッキー、63匹のペット、最強チーム、有効なコード、初心者向けヒント、無料チームビルドツールを網羅",
+  "Drag all 91 Cookies from S to D, load the current ranking, and download the result.": "全91体のクッキーをS～Dへ動かし、現在のランキングを読み込み、結果をダウンロードできます。",
+  "Make a free CookieRun: Crumble tier list. Drag all 91 Cookies from S to D, load the current ranking, share the URL, and download a PNG.": "無料のクッキーラン：クランブル最強ランキングを作成しましょう。S～Dランクまでの全91体のクッキーをドラッグ＆ドロップし、現在のランキングを読み込み、URLを共有、PNGをダウンロードできます。",
   "Search all 63 Pets and compare rarity and companion effects.": "ペット全63体を検索し、レア度と仲間効果を比較できます。",
-  "Search all 90 Cookies by rarity, element, role, Synergy, and buff.": "全90体のクッキーを、レア度、属性、役割、シナジー、バフで検索できます。",
+  "Search all 91 Cookies by rarity, element, role, Synergy, and buff.": "全91体のクッキーを、レア度、属性、役割、シナジー、バフで検索できます。",
   "Jax Cookie": "ジャックスクッキー",
   "Gangle Cookie": "ガングルクッキー",
   "Zooble Cookie": "ズーブルクッキー",
@@ -2076,5 +2076,6 @@
   "Dreamcatcher's Night Sky Suncatcher": "夜明けのサンキャッチャー スタードリームキャッチャー",
   "Wave Drop": "波の雫",
   "Chain receivers gain Skill Amp": "連鎖シナジーを受ける味方のスキル増幅が上昇",
-  "Shields allies at the start of battle": "戦闘開始時に味方クッキーにシールドを付与"
+  "Shields allies at the start of battle": "戦闘開始時に味方クッキーにシールドを付与",
+  "Cinnamon Cookie": "シナモン味クッキー"
 }

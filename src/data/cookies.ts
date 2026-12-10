@@ -1,6 +1,6 @@
 export const rarities = ["TSSR", "SSR", "SP", "SR", "R", "U", "C"] as const;
-// Catalog checked against the local REA 1.7.002 snapshot; see catalog-source.json.
-export const cookiesUpdatedAt = "2026-11-19";
+// Catalog checked against the local REA 1.8.002 snapshot; see catalog-source.json.
+export const cookiesUpdatedAt = "2026-12-10";
 export type Rarity = (typeof rarities)[number];
 
 export const elements = ["Fire", "Water", "Grass", "Light", "Dark"] as const;
@@ -160,6 +160,7 @@ export const cookies: Cookie[] = [
   { id: "cookie4028", name: "Space Doughnut's Healthy Bagel", rarity: "SSR", image: "/images/cookies/cookie4028.webp", element: "Grass", role: "Ranged", grantedSynergies: [], receivedSynergies: ["Multi-shot"], buffs: [] },
   { id: "cookie0077", name: "Cucumber Cookie", rarity: "SR", image: "/images/cookies/cookie0077.webp", element: "Grass", role: "Defense", grantedSynergies: [], receivedSynergies: ["Duration"], buffs: ["DEF Down", "Move Speed Down"] },
   { id: "cookie4029", name: "Muscle Cookie's Green Broccoli Giant", rarity: "SR", image: "/images/cookies/cookie4029.webp", element: "Grass", role: "Support", grantedSynergies: ["Projectile Speed"], receivedSynergies: ["Area"], buffs: ["Healing"] },
+  { id: "cookie0060", name: "Cinnamon Cookie", rarity: "SSR", image: "/images/cookies/cookie0060.webp", element: "Fire", role: "Ranged", grantedSynergies: ["Duration"], receivedSynergies: ["Multi-strike"], buffs: ["CRIT DMG Up"] },
 ];
 
 export const cookieById = new Map(cookies.map((cookie) => [cookie.id, cookie]));

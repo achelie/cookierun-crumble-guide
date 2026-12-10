@@ -1,7 +1,7 @@
 import type { Rarity } from "./cookies";
 
-// Catalog checked against the local REA 1.7.002 snapshot; see catalog-source.json.
-export const petsUpdatedAt = "2026-11-19";
+// Catalog checked against the local REA 1.8.002 snapshot; see catalog-source.json.
+export const petsUpdatedAt = "2026-12-10";
 
 export type Pet = {
   id: string;

@@ -12013,7 +12013,8 @@
     "Dreamcatcher's Night Sky Suncatcher": "새벽빛 선캐쳐 별빛 드림캐쳐",
     "Wave Drop": "파도방울",
     "Chain receivers gain Skill Amp": "연쇄 시너지를 받는 아군의 스킬증폭 증가",
-    "Shields allies at the start of battle": "전투 시작 시 아군 쿠키에게 보호막 부여"
+    "Shields allies at the start of battle": "전투 시작 시 아군 쿠키에게 보호막 부여",
+    "Cinnamon Cookie": "시나몬맛 쿠키"
   },
   "origins": {
     "0": "game-localization:DimensionStageSeason.SeasonName.2014075507",
@@ -24025,6 +24026,7 @@
     "Dreamcatcher's Night Sky Suncatcher": "rea-1.7.002:official-entity-name",
     "Wave Drop": "rea-1.7.002:official-entity-name",
     "Chain receivers gain Skill Amp": "rea-1.7.002:reviewed-effect-summary",
-    "Shields allies at the start of battle": "rea-1.7.002:reviewed-effect-summary"
+    "Shields allies at the start of battle": "rea-1.7.002:reviewed-effect-summary",
+    "Cinnamon Cookie": "rea-1.8.002:official-entity-name"
   }
 }

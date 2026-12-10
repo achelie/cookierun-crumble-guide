@@ -12013,7 +12013,8 @@
     "Dreamcatcher's Night Sky Suncatcher": "夜明けのサンキャッチャー スタードリームキャッチャー",
     "Wave Drop": "波の雫",
     "Chain receivers gain Skill Amp": "連鎖シナジーを受ける味方のスキル増幅が上昇",
-    "Shields allies at the start of battle": "戦闘開始時に味方クッキーにシールドを付与"
+    "Shields allies at the start of battle": "戦闘開始時に味方クッキーにシールドを付与",
+    "Cinnamon Cookie": "シナモン味クッキー"
   },
   "origins": {
     "0": "game-localization:DimensionStageSeason.SeasonName.2014075507",
@@ -24025,6 +24026,7 @@
     "Dreamcatcher's Night Sky Suncatcher": "rea-1.7.002:official-entity-name",
     "Wave Drop": "rea-1.7.002:official-entity-name",
     "Chain receivers gain Skill Amp": "rea-1.7.002:reviewed-effect-summary",
-    "Shields allies at the start of battle": "rea-1.7.002:reviewed-effect-summary"
+    "Shields allies at the start of battle": "rea-1.7.002:reviewed-effect-summary",
+    "Cinnamon Cookie": "rea-1.8.002:official-entity-name"
   }
 }
