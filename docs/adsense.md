@@ -7,7 +7,7 @@
 | 页面和位置 | 配置键 | 窄屏与紧凑 | 桌面 | 启用 |
 | --- | --- | --- | --- | --- |
 | 首页 Browse the guide 入口组之后 | `home-after-browse` | 横向 Display | 横向 Display | 基础 |
-| 工具目录两组完整工具卡之后 | `tools-after-directory` | 横向 Display | 横向 Display | 基础 |
+| 工具目录计算器组与搭建器组之间 | `tools-after-directory` | 横向 Display | 横向 Display | 基础 |
 | Cookies 和 Pets 第一批完整行之后 | `cookies-after-first-rows`、`pets-after-first-rows` | 矩形 Display | 容器宽至少 600px 时横向 Display | 基础 |
 | Cookie 档案主资料列，完整推荐符文区（含 Planner 按钮）之后、升星区之前 | `cookie-after-profile` | 矩形 Display | 主列至少 600px 时横向 Display，否则矩形 Display | 基础。需要符文和升星资料、基础属性，以及一项有说明和数值的技能 |
 | 完整 S 档与 A 档之间 | `tier-between-s-and-a` | 矩形 Display | 横向 Display | 基础 |
@@ -40,8 +40,9 @@ NEXT_PUBLIC_ADSENSE_IN_ARTICLE=2512707489
 后三项已有上面的默认值。AdSense 的 **Ads → By ad unit** 已有一组用户提供的响应式 Display 和 In-article 代码，首批无需新建。Display 位置可以共用 `6498064854`。两处 In-article 可以共用 `2512707489`。需要按位置单独看报表时，在后台为该位置创建同类型单元，再把生成代码的 `data-ad-slot` 写入 `NEXT_PUBLIC_ADSENSE_SLOT_OVERRIDES`，格式为 `位置=数字ID,位置=数字ID`。可按 `模板-位置-设备` 命名，例如 `teams-after-second-all`、`guide-after-answer-all`。同一响应式单元用后台平台或设备维度比较。文章首位与中段分别建 In-article 单元。两种类型各用后台生成的对应 ID。发布商变更时同步核对 `public/ads.txt` 中的 `pub-` ID。无效或显式留空的单元 ID 会停用该位。
 
 - `NEXT_PUBLIC_ADSENSE_DISABLED_SLOTS` 用逗号列出暂时停用的位置。
-- 队伍按当前页实际显示的队伍数决定是否展示第 2、4、6 队之后的广告位。
+- 队伍按当前页实际显示的队伍数决定是否展示第 2、4、6 队之后的广告位（须有后续队伍，即 `> 2 / > 4 / > 6`）。
 - 长攻略用 `NEXT_PUBLIC_ADSENSE_GUIDE_SECOND=inline` 开启第二个正文位。
+- 广告位首帧即保留最小高度占位；仅当未填充广告位完全位于当前视口下方时才收起，避免产生 CLS 布局偏移。
 - `npm run dev` 默认标注 `DEV`，只显示布局占位。开发环境设 `NEXT_PUBLIC_ADSENSE_ENABLED=false` 可隐藏占位。
 
 [响应式尺寸](https://support.google.com/adsense/answer/9183363?hl=en) · [响应式标签参数](https://support.google.com/adsense/answer/9183460?hl=en) · [创建 In-article 单元](https://support.google.com/adsense/answer/9274522?hl=en) · [广告放置政策](https://support.google.com/adsense/answer/1346295?hl=en)
@@ -53,7 +54,7 @@ NEXT_PUBLIC_ADSENSE_IN_ARTICLE=2512707489
 3. 在 **Privacy & messaging → US state regulations** 为实际站点发布州法规消息。用当地连接检查 Google 提供的 **Do Not Sell or Share** 入口，验证退出后再次访问仍生效。打开真实浏览器 GPC，在适用州验证请求进入 RDP，并检查后台相应设置。Google 通过 GPP 与适用地区的 GPC 处理信号，代码不按站点语言推断地区。US 入口由 Google 在加载 CMP 的页面渲染，AdSense 的自定义覆盖 API 仅支持 Ad Manager。 [美国消息](https://support.google.com/adsense/answer/10961479?hl=en) · [RDP 与 GPC](https://support.google.com/adsense/answer/14182916?hl=en) · [Privacy & Messaging API](https://developers.google.com/funding-choices/fc-api-docs)
 4. 打开 `https://cookieruncrumbles.com/ads.txt` 和 `https://www.cookieruncrumbles.com/ads.txt`，两条路径都应最终返回 HTTP 200 及 `google.com, pub-7443237558968985, DIRECT, f08c47fec0942fa0`。本次两条路径均已验证，裸域最终跳至 `www`。在 AdSense 的 **Sites** 中确认抓取状态。 [Google ads.txt 抓取说明](https://support.google.com/adsense/answer/7679060?hl=en)
 5. 仓库当前使用 Ahrefs Web Analytics，未找到 GA4。单独复核 Ahrefs 和 Cloudflare 的配置、隐私披露及适用同意要求。由站长结合目标受众、营销和内容判断是否需要儿童定向处理，并复核现有隐私政策措辞。 [儿童定向处理说明](https://support.google.com/webmasters/answer/3221080?hl=en)
-6. 确认前述账户设置后再把两个开关同时设为 `true`。Google 的 AdSense 脚本也负责启动 CMP。每个文档最多加载一次。手动广告请求会等待脚本加载、TCF 状态可用及 GPP 信号就绪。欧洲只在 TCF 明确对 Google 给出所需同意时请求。GPP 报告没有适用地区规则时可继续请求，有适用规则时等同意字符串就绪，由 Google 处理退出信号。欧洲拒绝或状态未知时不会发手动广告请求。 [Google TCF 集成](https://support.google.com/adsense/answer/9804260) · [GPP API](https://developers.google.com/funding-choices/fc-api-docs)
+6. 确认前述账户设置后再把两个开关同时设为 `true`。开启线上投放后，`(monetized)` 路由组文档 `<head>` 会直接加载一次 `adsbygoogle.js`，`(ad-free)` 独立根布局始终不加载该脚本。Google 的 AdSense 脚本与 Google 认证 CMP 原生联动，会自动等待同意选择并按 TCF/GPP 信号决定投放个性化、非个性化、受限广告或美国州 RDP，前端不再额外拦截非欧美或未个性化请求。页脚隐私设置入口在欧洲受监管地区直接调用 Google 撤回弹窗，在非适用地区回落到 `/privacy/#consent`。 [Google TCF 集成](https://support.google.com/adsense/answer/9804260) · [GPP API](https://developers.google.com/funding-choices/fc-api-docs)
 
 ## 验收和回滚
 

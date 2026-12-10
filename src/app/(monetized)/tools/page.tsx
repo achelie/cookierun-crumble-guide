@@ -51,6 +51,7 @@ export function ToolsView({ locale }: { locale: Locale }) {
       <I18nElement as="section" className="calculator-directory" aria-label="Game calculators">
         {calculators.map(tool => <Link key={tool.page.path} href={tool.page.path}><Image src={tool.image} alt="" width={74} height={80} /><I18nElement as="span"><I18nElement as="strong">{tool.name}</I18nElement><I18nElement as="small">{tool.description}</I18nElement></I18nElement><I18nElement as="b">Open calculator<AppIcon name="chevron" size={17} /></I18nElement></Link>)}
       </I18nElement>
+      <AdSlot placement="tools-after-directory" />
       <I18nElement as="section" className="tools-directory" aria-label="Builder tools">
         <Link className="tool-directory-card tool-directory-card--team" href="/tools/team-builder/">
           <I18nElement as="span" className="tool-directory-card__copy">
@@ -76,7 +77,6 @@ export function ToolsView({ locale }: { locale: Locale }) {
           </I18nElement>
         </Link>
       </I18nElement>
-      <AdSlot placement="tools-after-directory" />
     </I18nElement>
   );
 }

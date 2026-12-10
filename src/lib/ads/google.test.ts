@@ -1,64 +1,121 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { allowsEuropeanAds, isGppReady } from "./google";
 
-const consent = {
-  cmpStatus: "loaded",
-  eventStatus: "tcloaded",
-  gdprApplies: true,
-  tcString: "mock-tc-string",
-  purpose: { consents: { 1: true, 3: true, 4: true } },
-  vendor: { consents: { 755: true } },
-};
-
-describe("AdSense consent and configuration", () => {
+describe("AdSense runtime and configuration", () => {
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
     vi.resetModules();
   });
 
-  it("blocks pending and unknown TCF states", () => {
-    expect(allowsEuropeanAds(consent, false)).toBe(false);
-    expect(allowsEuropeanAds({ ...consent, cmpStatus: "stub" }, true)).toBe(false);
-    expect(allowsEuropeanAds({ ...consent, eventStatus: "cmpuishown" }, true)).toBe(false);
-    expect(allowsEuropeanAds({ ...consent, gdprApplies: undefined }, true)).toBe(false);
+  it("reuses an existing AdSense head script instead of injecting a duplicate", async () => {
+    const append = vi.fn();
+    const createElement = vi.fn();
+    vi.stubGlobal("window", { googlefc: { callbackQueue: [] } });
+    vi.stubGlobal("document", {
+      querySelector: vi.fn(() => ({ tagName: "SCRIPT" })),
+      createElement,
+      head: { append },
+    });
+
+    const { ensureAdSenseScript } = await import("./google");
+    ensureAdSenseScript();
+
+    expect(createElement).not.toHaveBeenCalled();
+    expect(append).not.toHaveBeenCalled();
   });
 
-  it("requires the Google vendor and all configured purposes in Europe", () => {
-    expect(allowsEuropeanAds(consent, true)).toBe(true);
-    expect(allowsEuropeanAds({ ...consent, vendor: { consents: {} } }, true)).toBe(false);
-    expect(allowsEuropeanAds({ ...consent, purpose: { consents: { 1: true, 3: true, 4: false } } }, true)).toBe(false);
-    expect(allowsEuropeanAds({ cmpStatus: "loaded", gdprApplies: false }, true)).toBe(true);
+  it("injects the AdSense script once when it is not already in the document", async () => {
+    const script: Record<string, unknown> = {};
+    const append = vi.fn();
+    vi.stubGlobal("window", { googlefc: { callbackQueue: [] } });
+    vi.stubGlobal("document", {
+      querySelector: vi.fn(() => null),
+      createElement: vi.fn(() => script),
+      head: { append },
+    });
+
+    const { ensureAdSenseScript } = await import("./google");
+    ensureAdSenseScript();
+    ensureAdSenseScript();
+
+    expect(append).toHaveBeenCalledTimes(1);
+    expect(script.async).toBe(true);
+    expect(script.crossOrigin).toBe("anonymous");
+    expect(script.src).toBe("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7443237558968985");
   });
 
-  it("waits for GPP to report applicable sections and their signals", () => {
-    const outside = { cmpStatus: "loaded", signalStatus: "ready", applicableSections: [-1] };
-    expect(isGppReady(outside, true)).toBe(true);
-    expect(isGppReady({ ...outside, signalStatus: "not ready" }, true)).toBe(false);
-    expect(isGppReady({ ...outside, applicableSections: [] }, true)).toBe(false);
-    expect(isGppReady({ ...outside, applicableSections: [7] }, true)).toBe(false);
-    expect(isGppReady({ ...outside, applicableSections: [7], gppString: "mock-gpp-string" }, true)).toBe(true);
-  });
-
-  it("initializes only after Google delivers both consent callbacks and the script loads", async () => {
-    const script = new EventTarget();
+  it("opens Google revocation UI for European visitors without blocking ads", async () => {
+    const showRevocationMessage = vi.fn();
     const callbacks = new Map<string, () => void>();
     vi.stubGlobal("window", {
-      googlefc: { callbackQueue: { push(entry: Record<string, () => void>) {
-        const callback = Object.entries(entry).at(-1);
-        if (callback) callbacks.set(...callback);
-      } } },
-      __tcfapi: ((_command, _version, callback) => callback({ cmpStatus: "loaded", gdprApplies: false }, true)) satisfies NonNullable<Window["__tcfapi"]>,
-      __gpp: ((_command, callback) => callback({ pingData: { cmpStatus: "loaded", signalStatus: "ready", applicableSections: [-1] } }, true)) satisfies NonNullable<Window["__gpp"]>,
+      setTimeout: globalThis.setTimeout,
+      clearTimeout: globalThis.clearTimeout,
+      googlefc: {
+        showRevocationMessage,
+        callbackQueue: {
+          push(entry: Record<string, () => void>) {
+            const callback = Object.entries(entry).at(-1);
+            if (callback) callbacks.set(...callback);
+          },
+        },
+      },
+      __tcfapi: ((_command, _version, callback) => callback({ cmpStatus: "loaded", gdprApplies: true }, true)) satisfies NonNullable<Window["__tcfapi"]>,
     });
-    vi.stubGlobal("document", { createElement: () => script, head: { append: vi.fn() } });
-    const { startAdSense, canRequestAds } = await import("./google");
-    startAdSense();
-    script.dispatchEvent(new Event("load"));
-    callbacks.get("CONSENT_DATA_READY")?.();
-    expect(canRequestAds()).toBe(false);
+    vi.stubGlobal("document", { querySelector: () => ({ tagName: "SCRIPT" }), head: { append: vi.fn() } });
+
+    const { ensureAdSenseScript, getRevocationState, openPrivacySettings } = await import("./google");
+    ensureAdSenseScript();
     callbacks.get("CONSENT_API_READY")?.();
-    expect(canRequestAds()).toBe(true);
+
+    expect(getRevocationState()).toBe("available");
+    expect(openPrivacySettings()).toBe(true);
+    expect(showRevocationMessage).toHaveBeenCalledTimes(1);
+  });
+
+  it("falls back cleanly when revocation is unavailable outside regulated regions", async () => {
+    const onUnavailable = vi.fn();
+    const callbacks = new Map<string, () => void>();
+    vi.stubGlobal("window", {
+      setTimeout: globalThis.setTimeout,
+      clearTimeout: globalThis.clearTimeout,
+      googlefc: {
+        callbackQueue: {
+          push(entry: Record<string, () => void>) {
+            const callback = Object.entries(entry).at(-1);
+            if (callback) callbacks.set(...callback);
+          },
+        },
+      },
+      __tcfapi: ((_command, _version, callback) => callback({ cmpStatus: "loaded", gdprApplies: false }, true)) satisfies NonNullable<Window["__tcfapi"]>,
+    });
+    vi.stubGlobal("document", { querySelector: () => ({ tagName: "SCRIPT" }), head: { append: vi.fn() } });
+
+    const { getRevocationState, openPrivacySettings, requestPrivacySettings } = await import("./google");
+    requestPrivacySettings(onUnavailable);
+    callbacks.get("CONSENT_API_READY")?.();
+
+    expect(getRevocationState()).toBe("unavailable");
+    expect(onUnavailable).toHaveBeenCalledTimes(1);
+    expect(openPrivacySettings()).toBe(false);
+  });
+
+  it("falls back after timeout if Google CMP never initializes", async () => {
+    vi.useFakeTimers();
+    const onUnavailable = vi.fn();
+    vi.stubGlobal("window", {
+      setTimeout: globalThis.setTimeout,
+      clearTimeout: globalThis.clearTimeout,
+      googlefc: { callbackQueue: [] },
+    });
+    vi.stubGlobal("document", { querySelector: () => ({ tagName: "SCRIPT" }), head: { append: vi.fn() } });
+
+    const { getRevocationState, requestPrivacySettings } = await import("./google");
+    requestPrivacySettings(onUnavailable);
+    vi.advanceTimersByTime(2500);
+
+    expect(getRevocationState()).toBe("unavailable");
+    expect(onUnavailable).toHaveBeenCalledTimes(1);
   });
 
   it("requires both production switches", async () => {

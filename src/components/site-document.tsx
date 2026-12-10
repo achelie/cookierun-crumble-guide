@@ -8,6 +8,7 @@ import { LocaleProvider } from "@/i18n/provider";
 import { I18nElement } from "@/i18n/elements";
 import { getMessages } from "@/i18n/dictionaries";
 import { alternateLanguages, type Locale } from "@/i18n/config";
+import { adMode, adPublisher } from "@/lib/ads/config";
 import "@/app/globals.css";
 import "@/app/ads.css";
 
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#d94f3f", colorScheme: "light dark" };
 
-export function SiteDocument({ children, locale = "en" }: Readonly<{ children: React.ReactNode; locale?: Locale }>) {
+export function SiteDocument({ children, locale = "en", monetized = false }: Readonly<{ children: React.ReactNode; locale?: Locale; monetized?: boolean }>) {
   return (
     <html lang={locale} className={`${display.variable} ${body.variable}`}>
       <head>
@@ -67,13 +68,20 @@ export function SiteDocument({ children, locale = "en" }: Readonly<{ children: R
           data-key={ahrefsAnalyticsKey}
           async
         />
+        {monetized && adMode === "live" ? (
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adPublisher}`}
+            crossOrigin="anonymous"
+          />
+        ) : null}
       </head>
       <body>
         <LocaleProvider locale={locale} messages={getMessages(locale)}>
         <I18nElement as="a" className="skip-link" href="#main-content">Skip to content</I18nElement>
         <SiteHeader />
         <main id="main-content">{children}</main>
-        <SiteFooter />
+        <SiteFooter monetized={monetized} />
         </LocaleProvider>
       </body>
     </html>

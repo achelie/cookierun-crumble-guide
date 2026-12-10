@@ -1,15 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { adMode, adPublisher, getAdLayout, getAdPlacement, type AdPlacement } from "@/lib/ads/config";
-import { canRequestAds, startAdSense, subscribeToAds } from "@/lib/ads/google";
+import { ensureAdSenseScript } from "@/lib/ads/google";
 import { useLocale } from "@/i18n/provider";
 
 type Props = { placement: AdPlacement; eligible?: boolean };
 type Unit = NonNullable<ReturnType<typeof getAdPlacement>>;
 
 const labels = { en: "Advertisements", "zh-Hant": "廣告", ja: "広告", ko: "광고", th: "โฆษณา" };
-const serverSnapshot = () => false;
+
+function canCollapseWithoutCls(host: HTMLElement) {
+  return host.getBoundingClientRect().top > window.innerHeight;
+}
 
 export function AdSlot({ placement, eligible = true }: Props) {
   const unit = getAdPlacement(placement);
@@ -19,20 +22,19 @@ export function AdSlot({ placement, eligible = true }: Props) {
 
 function ConfiguredAdSlot({ placement, eligible, unit }: Required<Props> & { unit: Unit }) {
   const label = labels[useLocale()];
-  const ready = useSyncExternalStore(subscribeToAds, canRequestAds, serverSnapshot);
   const target = useRef<HTMLDivElement>(null);
   const attempted = useRef(false);
   const [retired, setRetired] = useState(false);
-  const allowed = ready && eligible;
   const { format, slot } = unit;
 
   useEffect(() => {
-    if (adMode === "live" && eligible) startAdSense();
+    if (adMode === "live" && eligible) ensureAdSenseScript();
   }, [eligible]);
 
   useEffect(() => {
+    if (adMode !== "live") return;
     const host = target.current;
-    if (!allowed) {
+    if (!eligible) {
       if (attempted.current) setRetired(true);
       return;
     }
@@ -47,8 +49,13 @@ function ConfiguredAdSlot({ placement, eligible, unit }: Required<Props> & { uni
     }, { rootMargin: "600px 0px" });
     const size = new ResizeObserver(requestAd);
 
+    function handleUnfilled() {
+      if (!host) return;
+      if (canCollapseWithoutCls(host)) setRetired(true);
+    }
+
     function requestAd() {
-      if (!host || !host.isConnected || attempted.current || !nearViewport || !canRequestAds()) return;
+      if (!host || !host.isConnected || attempted.current || !nearViewport) return;
       const width = host.getBoundingClientRect().width;
       const layout = getAdLayout(window.innerWidth);
       const displayFormat = format === "adaptive" ? (layout === "desktop" && width >= 600 ? "horizontal" : "rectangle") : format;
@@ -78,17 +85,17 @@ function ConfiguredAdSlot({ placement, eligible, unit }: Required<Props> & { uni
         if (!status) return;
         window.clearTimeout(deadline);
         completion?.disconnect();
-        if (status === "unfilled") setRetired(true);
+        if (status === "unfilled") handleUnfilled();
       });
       completion.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
       host.append(ins);
       try {
         (window.adsbygoogle ??= [] as Record<string, never>[]).push({});
         deadline = window.setTimeout(() => {
-          if (!ins.dataset.adStatus) setRetired(true);
+          if (!ins.dataset.adStatus) handleUnfilled();
         }, 12_000);
       } catch {
-        setRetired(true);
+        handleUnfilled();
       }
     }
 
@@ -100,9 +107,9 @@ function ConfiguredAdSlot({ placement, eligible, unit }: Required<Props> & { uni
       completion?.disconnect();
       window.clearTimeout(deadline);
     };
-  }, [allowed, format, retired, slot]);
+  }, [eligible, format, retired, slot]);
 
-  if (!eligible || retired || (adMode === "live" && !ready)) return null;
+  if (!eligible || retired) return null;
   return (
     <div className="ad-slot" data-ad-placement={placement} data-ad-shape={format} data-ad-preview={adMode === "preview" ? "" : undefined}>
       <span className="ad-slot__label">{label}{adMode === "preview" ? " · DEV" : ""}</span>

@@ -4,16 +4,6 @@ type TcData = {
   cmpStatus?: string;
   eventStatus?: string;
   gdprApplies?: boolean;
-  tcString?: string;
-  purpose?: { consents?: Record<number, boolean> };
-  vendor?: { consents?: Record<number, boolean> };
-};
-
-type GppStatus = {
-  cmpStatus?: string;
-  signalStatus?: string;
-  applicableSections?: number[];
-  gppString?: string;
 };
 
 type PrivacyCallback =
@@ -31,80 +21,115 @@ declare global {
     adsbygoogle?: { push(request: Record<string, never>): unknown };
     googlefc?: GooglePrivacy;
     __tcfapi?: (command: "addEventListener", version: number, callback: (data: TcData, success: boolean) => void) => void;
-    __gpp?: (command: "addEventListener", callback: (data: { pingData?: GppStatus }, success: boolean) => void) => void;
   }
 }
 
-export function allowsEuropeanAds(data: TcData, success: boolean) {
-  if (!success || data?.cmpStatus !== "loaded") return false;
-  if (data.gdprApplies === false) return true;
-  const hasChoice = data.eventStatus === "tcloaded" || data.eventStatus === "useractioncomplete";
-  return data.gdprApplies === true && hasChoice && Boolean(data.tcString) && data.vendor?.consents?.[755] === true
-    && [1, 3, 4].every((purpose) => data.purpose?.consents?.[purpose] === true);
-}
+export type RevocationState = "unknown" | "available" | "unavailable";
 
-export function isGppReady(data: GppStatus | undefined, success: boolean) {
-  if (!success || data?.cmpStatus !== "loaded" || data.signalStatus !== "ready") return false;
-  const sections = data.applicableSections;
-  if (!sections?.length) return false;
-  if (sections.length === 1 && sections[0] === -1) return true;
-  return Boolean(data.gppString) && sections.every((section) => Number.isInteger(section) && section > 0);
-}
-
+const scriptPrefix = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js";
 const listeners = new Set<() => void>();
-let started = false;
-let scriptReady = false;
-let europeAllowed = false;
-let gppReady = false;
-let awaitingChoice = false;
-let gdprApplies: boolean | undefined;
+let scriptStarted = false;
+let privacyObserved = false;
+let revocationState: RevocationState = "unknown";
+let pendingRequest: { onUnavailable?: () => void; timer?: number } | null = null;
 
-export function canRequestAds() { return scriptReady && europeAllowed && gppReady && !awaitingChoice; }
-export function subscribeToAds(listener: () => void) {
+function notify() {
+  listeners.forEach((listener) => listener());
+}
+
+function clearPending() {
+  if (!pendingRequest) return null;
+  const current = pendingRequest;
+  if (current.timer !== undefined) window.clearTimeout(current.timer);
+  pendingRequest = null;
+  return current;
+}
+
+function setRevocationState(next: RevocationState) {
+  if (revocationState === next) return;
+  revocationState = next;
+  notify();
+}
+
+export function getRevocationState(): RevocationState {
+  return revocationState;
+}
+
+export function subscribeToPrivacyControls(listener: () => void) {
   listeners.add(listener);
   return () => { listeners.delete(listener); };
 }
 
-function notify() { listeners.forEach((listener) => listener()); }
+function observePrivacyControls() {
+  if (privacyObserved || typeof window === "undefined") return;
+  privacyObserved = true;
 
-export function startAdSense() {
-  if (started) return;
-  started = true;
   const privacy = window.googlefc ??= {};
   const queue = privacy.callbackQueue ??= [] as PrivacyCallback[];
   queue.push({
     CONSENT_API_READY: () => {
-      window.__tcfapi?.("addEventListener", 2, (data, success) => {
-        if (success) gdprApplies = data?.gdprApplies;
-        if (success && data?.eventStatus === "useractioncomplete") awaitingChoice = false;
-        europeAllowed = allowsEuropeanAds(data, success);
-        notify();
+      if (typeof window.__tcfapi !== "function") {
+        setRevocationState("unavailable");
+        clearPending()?.onUnavailable?.();
+        return;
+      }
+      window.__tcfapi("addEventListener", 2, (data, success) => {
+        if (!success) return;
+        if (data?.gdprApplies === false) {
+          setRevocationState("unavailable");
+          clearPending()?.onUnavailable?.();
+          return;
+        }
+        if (data?.gdprApplies === true && typeof window.googlefc?.showRevocationMessage === "function") {
+          setRevocationState("available");
+          if (pendingRequest) {
+            clearPending();
+            window.googlefc.showRevocationMessage();
+          }
+        }
       });
     },
   });
-  queue.push({
-    CONSENT_DATA_READY: () => {
-      window.__gpp?.("addEventListener", (data, success) => {
-        // Google consumes the GPP string and applies applicable opt-out and GPC signals.
-        gppReady = isGppReady(data?.pingData, success);
-        notify();
-      });
-    },
-  });
+}
+
+export function ensureAdSenseScript() {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  observePrivacyControls();
+  if (scriptStarted) return;
+  scriptStarted = true;
+
+  const existing = document.querySelector?.(`script[src^="${scriptPrefix}"]`);
+  if (existing) return;
 
   const script = document.createElement("script");
   script.async = true;
   script.crossOrigin = "anonymous";
-  script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adPublisher}`;
-  script.addEventListener("load", () => { scriptReady = true; notify(); }, { once: true });
+  script.src = `${scriptPrefix}?client=${adPublisher}`;
   document.head.append(script);
 }
 
 export function openPrivacySettings() {
-  const privacy = window.googlefc;
-  if (!privacy?.callbackQueue || !privacy.showRevocationMessage) return false;
-  awaitingChoice = gdprApplies !== false;
-  notify();
-  privacy.callbackQueue.push(() => privacy.showRevocationMessage?.());
+  if (typeof window === "undefined" || revocationState === "unavailable") return false;
+  const show = window.googlefc?.showRevocationMessage;
+  if (typeof show !== "function") return false;
+  clearPending();
+  show();
   return true;
+}
+
+export function requestPrivacySettings(onUnavailable?: () => void) {
+  ensureAdSenseScript();
+  if (openPrivacySettings()) return;
+  if (revocationState === "unavailable") {
+    onUnavailable?.();
+    return;
+  }
+  clearPending();
+  const timer = window.setTimeout(() => {
+    if (!openPrivacySettings()) {
+      setRevocationState("unavailable");
+      clearPending()?.onUnavailable?.();
+    }
+  }, 2500);
+  pendingRequest = { onUnavailable, timer };
 }

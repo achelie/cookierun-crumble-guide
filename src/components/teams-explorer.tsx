@@ -77,11 +77,11 @@ export function TeamsExplorer({ teams }: { teams: RecommendedTeam[] }) {
       <I18nElement as="p" className="teams-result-line" role="status">{pagination.total} {pagination.total === 1 ? "team" : "teams"}{category !== "all" && ` in ${teamCategories.find((item) => item.slug === category)?.label}`}</I18nElement>
       <I18nElement as="section" ref={listRef} className="recommended-teams" aria-label="Recommended teams">
         {pagination.items.slice(0, 2).map((team) => <TeamShowcase team={team} key={team.id} />)}
-        <AdSlot placement="teams-after-second" eligible={pagination.items.length >= 2} />
+        <AdSlot placement="teams-after-second" eligible={pagination.items.length > 2} />
         {pagination.items.slice(2, 4).map((team) => <TeamShowcase team={team} key={team.id} />)}
-        <AdSlot placement="teams-after-fourth" eligible={pagination.items.length >= 4} />
+        <AdSlot placement="teams-after-fourth" eligible={pagination.items.length > 4} />
         {pagination.items.slice(4, 6).map((team) => <TeamShowcase team={team} key={team.id} />)}
-        <AdSlot placement="teams-after-sixth" eligible={pagination.items.length >= 6} />
+        <AdSlot placement="teams-after-sixth" eligible={pagination.items.length > 6} />
         {pagination.items.slice(6).map((team) => <TeamShowcase team={team} key={team.id} />)}
       </I18nElement>
       <I18nElement as="nav" className="teams-pagination" aria-label="Teams pagination">

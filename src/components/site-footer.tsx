@@ -3,7 +3,7 @@ import { LocaleLink as Link } from "@/i18n/elements";
 import { PrivacySettings } from "@/components/ads/privacy-settings";
 import { siteName } from "@/lib/site-identity";
 
-export function SiteFooter() {
+export function SiteFooter({ monetized = false }: { monetized?: boolean }) {
   return (
     <I18nElement as="footer" className="site-footer">
       <I18nElement as="div" className="site-footer__intro">
@@ -22,7 +22,7 @@ export function SiteFooter() {
         <Link href="/contact/">Contact</Link>
         <Link href="/privacy/">Privacy</Link>
         <Link href="/disclaimer/">Disclaimer</Link>
-        <PrivacySettings />
+        <PrivacySettings monetized={monetized} />
       </I18nElement>
       <I18nElement as="div" className="site-footer__legal">
         <I18nElement as="a" href="mailto:contact@cookieruncrumbles.com">contact@cookieruncrumbles.com</I18nElement>
