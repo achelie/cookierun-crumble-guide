@@ -31,8 +31,8 @@ function guideFormations() {
 
 describe("teams pagination", () => {
   it("filters all teams before calculating category pages", () => {
-    expect(filterTeams(recommendedTeams, "all")).toHaveLength(42);
-    for (const [category, total, pages] of [["story", 8, 2], ["bosses", 8, 2], ["guild-conquest", 4, 1], ["dungeons", 17, 3], ["pvp", 5, 1]] as const) {
+    expect(filterTeams(recommendedTeams, "all")).toHaveLength(47);
+    for (const [category, total, pages] of [["story", 8, 2], ["bosses", 8, 2], ["guild-conquest", 4, 1], ["dungeons", 22, 4], ["pvp", 5, 1]] as const) {
       const filtered = filterTeams(recommendedTeams, category);
       expect(filtered).toHaveLength(total);
       expect(filtered.every((team) => team.category === category)).toBe(true);
@@ -51,10 +51,10 @@ describe("teams pagination", () => {
     }
     expect(paginateTeams([], 99)).toMatchObject({ items: [], page: 1, pageCount: 1, total: 0 });
   });
-  it("shows 42 teams across six pages", () => {
+  it("shows 47 teams across seven pages", () => {
     expect(teamsPageSize).toBe(7);
-    expect([1, 2, 3, 4, 5, 6].map((page) => paginateTeams(recommendedTeams, page).items.length)).toEqual([7, 7, 7, 7, 7, 7]);
-    expect(paginateTeams(recommendedTeams, 1)).toMatchObject({ page: 1, pageCount: 6, total: 42 });
+    expect([1, 2, 3, 4, 5, 6, 7].map((page) => paginateTeams(recommendedTeams, page).items.length)).toEqual([7, 7, 7, 7, 7, 7, 5]);
+    expect(paginateTeams(recommendedTeams, 1)).toMatchObject({ page: 1, pageCount: 7, total: 47 });
   });
 
   it("normalizes missing, malformed, negative, and oversized page values", () => {
@@ -62,7 +62,7 @@ describe("teams pagination", () => {
     expect(normalizeTeamsPage("nope", recommendedTeams.length)).toBe(1);
     expect(normalizeTeamsPage("2oops", recommendedTeams.length)).toBe(1);
     expect(normalizeTeamsPage(-4, recommendedTeams.length)).toBe(1);
-    expect(normalizeTeamsPage(99, recommendedTeams.length)).toBe(6);
+    expect(normalizeTeamsPage(99, recommendedTeams.length)).toBe(7);
   });
 });
 

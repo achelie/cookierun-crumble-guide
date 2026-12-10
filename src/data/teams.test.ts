@@ -61,16 +61,23 @@ describe("recommended teams", () => {
   });
 
   it("puts the newly added formations first with the latest date", () => {
-    expect(teamsUpdatedAt).toBe("2026-11-24");
-    expect(recommendedTeams[0]).toMatchObject({
-      id: "moonlight-healthy-bagel-guild-conquest", category: "guild-conquest", updatedAt: teamsUpdatedAt,
+    expect(teamsUpdatedAt).toBe("2026-12-10");
+    expect(recommendedTeams.slice(0, 5).map((team) => [team.id, team.category, team.updatedAt])).toEqual([
+      ["witchberry-rockstar-exp-dungeon", "dungeons", teamsUpdatedAt],
+      ["cinnamon-coin-dungeon", "dungeons", teamsUpdatedAt],
+      ["cinnamon-wind-archer-dough-dungeon", "dungeons", teamsUpdatedAt],
+      ["cinnamon-rockstar-innovite-dungeon", "dungeons", teamsUpdatedAt],
+      ["cinnamon-rune-crystal-dungeon", "dungeons", teamsUpdatedAt],
+    ]);
+    expect(recommendedTeams[5]).toMatchObject({
+      id: "moonlight-healthy-bagel-guild-conquest", category: "guild-conquest", updatedAt: "2026-11-24",
       cookies: [
         "chardonnay", "cookie0678", "cookie0126", "cookie4028", "cookie4019", "cookie0532",
         "cookie4026", "cookie4010", "cookie0018", "cookie0672", "cookie0103", "cookie4014",
       ],
       pets: ["pet0111", "pet0110", "pet0228"],
     });
-    expect(recommendedTeams.filter((team) => team.category === "dungeons").slice(0, 5).map((team) => [team.id, team.updatedAt])).toEqual([
+    expect(recommendedTeams.filter((team) => team.category === "dungeons").slice(5, 10).map((team) => [team.id, team.updatedAt])).toEqual([
       "healthy-bagel-exp-dungeon", "healthy-bagel-coin-dungeon", "healthy-bagel-dough-dungeon",
       "healthy-bagel-research-stone-dungeon", "healthy-bagel-rune-crystal-dungeon",
     ].map((id) => [id, "2026-11-21"]));

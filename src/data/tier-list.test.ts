@@ -7,14 +7,14 @@ describe("combined tier list", () => {
     const rankedIds = tierRanks.flatMap((rank) => tierList[rank]);
     const catalogIds = cookies.map(({ id }) => id);
 
-    expect(rankedIds).toHaveLength(90);
+    expect(rankedIds).toHaveLength(91);
     expect(new Set(rankedIds).size).toBe(rankedIds.length);
     rankedIds.forEach((id) => expect(catalogIds).toContain(id));
   });
 
   it("keeps the reference tier sizes", () => {
     expect(Object.fromEntries(tierRanks.map((rank) => [rank, tierList[rank].length]))).toEqual({
-      S: 9,
+      S: 10,
       A: 10,
       B: 25,
       C: 14,
@@ -24,7 +24,7 @@ describe("combined tier list", () => {
 
   it("matches the supplied S through D ranking order", () => {
     expect(tierList.S).toEqual([
-      "cookie4028", "cookie4026", "cookie0678", "chardonnay", "cookie4010",
+      "cookie0060", "cookie4028", "cookie4026", "cookie0678", "chardonnay", "cookie4010",
       "cookie4019", "cookie0126", "cookie0181", "cookie0063",
     ]);
     expect(tierList.A).toEqual([

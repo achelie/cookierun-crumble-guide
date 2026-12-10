@@ -17,6 +17,16 @@ const guide = <Slug extends string>(slug: Slug) => `/guides/cookie-run-crumble-$
 const teams = <Category extends string>(category: Category) => `/teams/?category=${category}` as const;
 
 export const tierRecommendations: Readonly<Record<string, Recommendation>> = {
+  cookie0060: {
+    source: teams("guild-conquest"),
+    reason: [
+      "Cinnamon tosses cards at allies with the highest CRIT%, raising their CRIT DMG and granting Duration Synergy for 5.5 seconds. Pair him with CRIT-focused damage dealers and Duration receivers in Guild Conquest or boss lineups, and reach five stars for an extra card and stronger Synergy.",
+      "肉桂餅乾會向暴擊率最高的隊友投擲卡片，提升暴擊傷害並提供 5.5 秒持續綜效。在公會討伐或打王隊裡搭配吃暴擊與持續綜效的主力輸出很合適，升到五星可多一張卡片並提高綜效數值。",
+      "クリティカル率が最も高い味方にカードを投げ、5.5秒あいだクリティカルダメージ増加と継続シナジーを付与します。ギルド討伐やボス戦で会心重視の火力役や継続シナジー受け手と組ませやすく、星5でカード枚数とシナジー値が伸びます。",
+      "치명확률이 가장 높은 아군에게 카드를 던져 5.5초 동안 치명피해 증가와 지속 시너지를 부여합니다. 길드 토벌이나 보스 조합에서 치명타 중심 딜러와 지속 시너지 수혜 쿠키를 함께 보조하기 좋으며, 5성에서 카드 수와 시너지 수치가 올라갑니다.",
+      "คุกกี้รสซินนามอนขว้างไพ่ให้เพื่อนที่มีอัตราคริติคอลสูงสุด เพื่อเพิ่มความเสียหายคริติคอลและมอบซินเนอร์จี้ต่อเนื่องนาน 5.5 วินาที เหมาะกับทีมตีบอสและศึกกิลด์ที่เน้นตัวทำดาเมจสายคริติคอลกับตัวรับซินเนอร์จี้ต่อเนื่อง และที่ 5 ดาวจะได้ไพ่เพิ่มพร้อมค่าซินเนอร์จี้ที่สูงขึ้น",
+    ],
+  },
   cookie4028: {
     source: teams("dungeons"),
     reason: [

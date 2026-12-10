@@ -25,9 +25,74 @@ export type RecommendedTeam = {
   };
 };
 
-export const teamsUpdatedAt = "2026-11-24";
+export const teamsUpdatedAt = "2026-12-10";
 
 export const recommendedTeams: RecommendedTeam[] = [
+  {
+    id: "witchberry-rockstar-exp-dungeon",
+    category: "dungeons",
+    name: "Witchberry & Rockstar EXP Dungeon Team",
+    kicker: "Swap Cinnamon out for low-movement auto clears",
+    description: "Witchberry avoids crowding Brightseeker and Chardonnay in the backline, making Nightmare Librarian runs steady with minimal movement. Keep Rockstar alive for shields, and use GO-Mayo in the third Pet slot for knockback resistance. If Milk gets picked off early, retry quickly at 2x speed.",
+    cookies: [
+      "cookie4013", "cookie0048", "cookie4026", "cookie0126", "cookie4028", "cookie0027",
+      "chardonnay", "cookie0181", "cookie0678", "cookie2006", "cookie0672", "cookie4019",
+    ],
+    pets: ["pet0111", "pet0053", "pet0304"],
+    updatedAt: "2026-12-10",
+  },
+  {
+    id: "cinnamon-coin-dungeon",
+    category: "dungeons",
+    name: "Cinnamon Coin Dungeon Team",
+    kicker: "Speed up beetle waves with CRIT DMG and Duration",
+    description: "Cinnamon boosts CRIT DMG and Duration Synergy for your top five CRIT% allies, speeding up Coin Dungeon clears significantly. Check Sugar Runes if you want to steer his cards onto your main damage dealers, and pair Hot Doggie, Holy Baby Drop, and Octo Wasabi.",
+    cookies: [
+      "cookie0060", "cookie0676", "cookie4018", "cookie4010", "cookie2006", "cookie0672",
+      "chardonnay", "cookie4026", "cookie0678", "cookie0126", "cookie4028", "cookie4019",
+    ],
+    pets: ["pet0111", "pet4001", "pet0110"],
+    updatedAt: "2026-12-10",
+  },
+  {
+    id: "cinnamon-wind-archer-dough-dungeon",
+    category: "dungeons",
+    name: "Cinnamon & Wind Archer Dough Dungeon Team",
+    kicker: "Pair Wind Archer with Cinnamon for fast frog clears",
+    description: "Wind Archer slices cleanly through the squishy frog waves while Cinnamon replaces Espresso to amplify team CRIT DMG without competing for Milk's highest-ATK buff. Bubble in the third Pet slot softens incoming hits alongside Rockstar's shields.",
+    cookies: [
+      "cookie0070", "chardonnay", "cookie0676", "cookie0678", "cookie4028", "cookie0027",
+      "cookie0060", "cookie0048", "cookie4026", "cookie0126", "cookie0672", "cookie4019",
+    ],
+    pets: ["pet0111", "pet4001", "pet4006"],
+    updatedAt: "2026-12-10",
+  },
+  {
+    id: "cinnamon-rockstar-innovite-dungeon",
+    category: "dungeons",
+    name: "Cinnamon & Rockstar Innovite Dungeon Team",
+    kicker: "Protect Rockstar's shield uptime against exploding jellies",
+    description: "Cinnamon, Wind Archer, and Healthy Bagel push clear speed with six active Synergies through Chargemellow and Octo Wasabi. Most of the fight runs hands-off, so reposition only when Rockstar drifts into the frontline near exploding jellies.",
+    cookies: [
+      "cookie0070", "chardonnay", "cookie4026", "cookie4010", "cookie2006", "cookie0027",
+      "cookie0060", "cookie0676", "cookie0678", "cookie0126", "cookie4028", "cookie4019",
+    ],
+    pets: ["pet0111", "pet4005", "pet0110"],
+    updatedAt: "2026-12-10",
+  },
+  {
+    id: "cinnamon-rune-crystal-dungeon",
+    category: "dungeons",
+    name: "Cinnamon Rune Crystal Dungeon Team",
+    kicker: "Keep Milk alive through boss burst RNG",
+    description: "Princess Bari, Oven Wanderer, Nameless Cake Hound, and Moon Rabbit anchor the front while Cinnamon and Scorpion drive damage. Because the boss's burst can occasionally knock out Milk on auto, use 2x speed to reset quickly when a bad hit lands.",
+    cookies: [
+      "cookie0060", "chardonnay", "cookie0181", "cookie0126", "cookie0027", "cookie4024",
+      "cookie4013", "cookie4012", "cookie4026", "cookie0081", "cookie4019", "cookie4025",
+    ],
+    pets: ["pet0111", "pet0110", "pet0304"],
+    updatedAt: "2026-12-10",
+  },
   {
     id: "moonlight-healthy-bagel-guild-conquest",
     category: "guild-conquest",

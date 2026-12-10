@@ -3,7 +3,7 @@ export type TierRank = (typeof tierRanks)[number];
 
 const placedTierList: Record<Exclude<TierRank, "D">, string[]> = {
   S: [
-    "cookie4028", "cookie4026", "cookie0678", "chardonnay", "cookie4010",
+    "cookie0060", "cookie4028", "cookie4026", "cookie0678", "chardonnay", "cookie4010",
     "cookie4019", "cookie0126", "cookie0181", "cookie0063",
   ],
   A: [
@@ -35,4 +35,4 @@ export const tierList: Record<TierRank, string[]> = {
   ],
 };
 
-export const tierUpdatedAt = "2026-11-24";
+export const tierUpdatedAt = "2026-12-10";
