@@ -61,23 +61,32 @@ describe("recommended teams", () => {
   });
 
   it("puts the newly added formations first with the latest date", () => {
-    expect(teamsUpdatedAt).toBe("2026-12-10");
-    expect(recommendedTeams.slice(0, 5).map((team) => [team.id, team.category, team.updatedAt])).toEqual([
-      ["witchberry-rockstar-exp-dungeon", "dungeons", teamsUpdatedAt],
-      ["cinnamon-coin-dungeon", "dungeons", teamsUpdatedAt],
-      ["cinnamon-wind-archer-dough-dungeon", "dungeons", teamsUpdatedAt],
-      ["cinnamon-rockstar-innovite-dungeon", "dungeons", teamsUpdatedAt],
-      ["cinnamon-rune-crystal-dungeon", "dungeons", teamsUpdatedAt],
-    ]);
-    expect(recommendedTeams[5]).toMatchObject({
-      id: "moonlight-healthy-bagel-guild-conquest", category: "guild-conquest", updatedAt: "2026-11-24",
+    expect(teamsUpdatedAt).toBe("2026-12-18");
+    expect(recommendedTeams[1]).toMatchObject({
+      id: "cyborg-archangel-christmas-dungeon", category: "dungeons", updatedAt: teamsUpdatedAt,
       cookies: [
-        "chardonnay", "cookie0678", "cookie0126", "cookie4028", "cookie4019", "cookie0532",
-        "cookie4026", "cookie4010", "cookie0018", "cookie0672", "cookie0103", "cookie4014",
+        "chardonnay", "cookie4026", "cookie0678", "cookie0126", "cookie4028", "cookie4019",
+        "cookie4004", "cookie0210", "cookie4010", "cookie0018", "cookie0672", "cookie0103",
+      ],
+      pets: ["pet0228", "pet0111", "pet4001"],
+    });
+    expect(recommendedTeams.slice(2, 7).map((team) => [team.id, team.category, team.updatedAt])).toEqual([
+      ["witchberry-rockstar-exp-dungeon", "dungeons", "2026-12-10"],
+      ["cinnamon-coin-dungeon", "dungeons", "2026-12-10"],
+      ["cinnamon-wind-archer-dough-dungeon", "dungeons", "2026-12-10"],
+      ["cinnamon-rockstar-innovite-dungeon", "dungeons", "2026-12-10"],
+      ["cinnamon-rune-crystal-dungeon", "dungeons", "2026-12-10"],
+    ]);
+    expect(recommendedTeams[0]).toMatchObject({
+      id: "cinnamon-readyberry-guild-conquest", category: "guild-conquest", updatedAt: teamsUpdatedAt,
+      cookies: [
+        "cookie0060", "cookie4026", "cookie4010", "cookie4028", "cookie4019", "cookie0532",
+        "chardonnay", "cookie0678", "cookie0126", "cookie0672", "cookie0103", "cookie4014",
       ],
       pets: ["pet0111", "pet0110", "pet0228"],
     });
-    expect(recommendedTeams.filter((team) => team.category === "dungeons").slice(5, 10).map((team) => [team.id, team.updatedAt])).toEqual([
+    expect(recommendedTeams.some((team) => team.id === "moonlight-healthy-bagel-guild-conquest")).toBe(false);
+    expect(recommendedTeams.filter((team) => team.category === "dungeons").slice(6, 11).map((team) => [team.id, team.updatedAt])).toEqual([
       "healthy-bagel-exp-dungeon", "healthy-bagel-coin-dungeon", "healthy-bagel-dough-dungeon",
       "healthy-bagel-research-stone-dungeon", "healthy-bagel-rune-crystal-dungeon",
     ].map((id) => [id, "2026-11-21"]));

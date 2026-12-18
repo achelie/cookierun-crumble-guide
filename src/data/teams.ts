@@ -25,9 +25,35 @@ export type RecommendedTeam = {
   };
 };
 
-export const teamsUpdatedAt = "2026-12-10";
+export const teamsUpdatedAt = "2026-12-18";
 
 export const recommendedTeams: RecommendedTeam[] = [
+  {
+    id: "cinnamon-readyberry-guild-conquest",
+    category: "guild-conquest",
+    name: "Cinnamon & Readyberry Guild Conquest Team",
+    kicker: "Fine-tune Cinnamon and Readyberry between runs",
+    description: "Use Passion Pay Lv. 2 and Company Car Lv. 2 for boss damage. Try raising Cinnamon or Readyberry separately and compare completed runs before settling on their levels. Mini piñatas can draw attacks away from the boss, so damage may vary from run to run.",
+    cookies: [
+      "cookie0060", "cookie4026", "cookie4010", "cookie4028", "cookie4019", "cookie0532",
+      "chardonnay", "cookie0678", "cookie0126", "cookie0672", "cookie0103", "cookie4014",
+    ],
+    pets: ["pet0111", "pet0110", "pet0228"],
+    updatedAt: "2026-12-18",
+  },
+  {
+    id: "cyborg-archangel-christmas-dungeon",
+    category: "dungeons",
+    name: "Cyborg Archangel Christmas Dungeon Team",
+    kicker: "Exploit the Christmas tree boss's Dark weakness",
+    description: "Use Lollipop for the holiday event bonus and focus Pomegranate's Skill Amp on Cyborg Archangel. If Pomni draws the buff away, try lowering her attack. Keep the four Dark Cookies together and use Candy Shade Pouch, Hot Doggie, and Holy Baby Drop.",
+    cookies: [
+      "chardonnay", "cookie4026", "cookie0678", "cookie0126", "cookie4028", "cookie4019",
+      "cookie4004", "cookie0210", "cookie4010", "cookie0018", "cookie0672", "cookie0103",
+    ],
+    pets: ["pet0228", "pet0111", "pet4001"],
+    updatedAt: "2026-12-18",
+  },
   {
     id: "witchberry-rockstar-exp-dungeon",
     category: "dungeons",
@@ -92,19 +118,6 @@ export const recommendedTeams: RecommendedTeam[] = [
     ],
     pets: ["pet0111", "pet0110", "pet0304"],
     updatedAt: "2026-12-10",
-  },
-  {
-    id: "moonlight-healthy-bagel-guild-conquest",
-    category: "guild-conquest",
-    name: "Moonlight and Healthy Bagel Guild Conquest Team",
-    kicker: "Give Healthy Bagel Skill Haste for more sandwich throws",
-    description: "Check ATK after entering the Extra-Stuffed Piñata fight. Keep the other attackers below Caine. Give Caine one ATK rune and fill his other slots with Skill Amp. When Moonlight and Pomegranate buff the same ally, only the higher Skill Amp applies.",
-    cookies: [
-      "chardonnay", "cookie0678", "cookie0126", "cookie4028", "cookie4019", "cookie0532",
-      "cookie4026", "cookie4010", "cookie0018", "cookie0672", "cookie0103", "cookie4014",
-    ],
-    pets: ["pet0111", "pet0110", "pet0228"],
-    updatedAt: "2026-11-24",
   },
   {
     id: "healthy-bagel-exp-dungeon",

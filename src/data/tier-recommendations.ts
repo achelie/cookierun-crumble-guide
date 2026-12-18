@@ -217,4 +217,24 @@ export const tierRecommendations: Readonly<Record<string, Recommendation>> = {
       "ฮีลเพื่อนใกล้ตัวและมอบซินเนอร์จี้ยิงพร้อมกัน เหมาะเมื่อทีมต้องการรอดเพื่อออกสกิลอีกหนึ่งรอบ ถ้าอารีน่าลดการฮีลจนไม่คุ้ม ให้ลองเทียบกับตัวโล่หรือตัวคุมศัตรู",
     ],
   },
+  cookie4004: {
+    source: teams("dungeons"),
+    reason: [
+      "Homing mech feathers hit enemies in every direction on a short cooldown. Cyborg Archangel is a strong Dark attacker for the Christmas Dungeon. Give Pomegranate a chance to boost its skill damage.",
+      "機械羽毛會追蹤四面八方的敵人，技能冷卻時間很短。大天使賽伯格適合擔任聖誕副本的闇屬性輸出，搭配石榴的技能增幅。",
+      "追尾する機械の羽根であらゆる方向の敵を攻撃でき、スキルのクールタイムも短いです。クリスマスダンジョンの闇属性火力枠に適しているので、ザクロのスキル増幅を受けられるようにしましょう。",
+      "추적하는 기계 깃털이 모든 방향의 적을 공격하며 스킬 재사용 대기시간이 짧습니다. 크리스마스 던전의 어둠속성 딜러로 쓰고 석류맛 쿠키의 스킬증폭을 받게 하세요.",
+      "ขนนกจักรกลติดตามศัตรูได้ทุกทิศทางและมีคูลดาวน์สั้น เหมาะเป็นตัวทำดาเมจธาตุมืดในดันเจี้ยนคริสต์มาส จัดให้ได้รับบัฟขยายสกิลจากคุกกี้รสทับทิม",
+    ],
+  },
+  cookie0210: {
+    source: teams("dungeons"),
+    reason: [
+      "Lollipop's teddy bears travel between allies and raise ATK based on her DEF while granting Projectile Speed Synergy. Use DEF and Skill Haste to support frequent buffs. Test her in a separate lineup if her ATK buff competes with Milk's.",
+      "棒棒糖的泰迪熊會在隊友之間移動，依她的防禦力提高隊友攻擊力，並提供投射物速度綜效。配防禦與技能加速來維持增益。如果和牛奶的攻擊力增益互相競爭，可以試試讓她帶另一支隊伍。",
+      "テディベアが味方の間を移動し、防御力に応じて攻撃力を上げ、発射体速度シナジーも付与します。防御力とスキル加速で強化を維持しましょう。ミルクの攻撃力アップと競合する場合は別の編成で試しましょう。",
+      "테디베어가 아군 사이를 이동하며 자신의 방어력에 비례해 공격력을 높이고 투사체 속도 시너지를 부여합니다. 방어력과 스킬가속으로 버프를 자주 걸어 주세요. 우유의 공격력 버프와 겹친다면 별도의 조합에서 시험해 보세요.",
+      "ตุ๊กตาหมีของอมยิ้มเคลื่อนที่ระหว่างเพื่อน เพิ่มพลังโจมตีตามพลังป้องกันของเธอ และมอบซินเนอร์จี้ความเร็วกระสุน เน้นพลังป้องกันและเร่งสกิลเพื่อให้บัฟต่อเนื่อง หากบัฟพลังโจมตีทับกับมิลค์ ลองจัดทีมแยกให้เธอ",
+    ],
+  },
 };

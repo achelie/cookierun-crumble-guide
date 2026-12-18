@@ -7,25 +7,25 @@ describe("combined tier list", () => {
     const rankedIds = tierRanks.flatMap((rank) => tierList[rank]);
     const catalogIds = cookies.map(({ id }) => id);
 
-    expect(rankedIds).toHaveLength(91);
+    expect(rankedIds).toHaveLength(94);
     expect(new Set(rankedIds).size).toBe(rankedIds.length);
     rankedIds.forEach((id) => expect(catalogIds).toContain(id));
   });
 
   it("keeps the reference tier sizes", () => {
     expect(Object.fromEntries(tierRanks.map((rank) => [rank, tierList[rank].length]))).toEqual({
-      S: 10,
+      S: 12,
       A: 10,
       B: 25,
-      C: 14,
+      C: 15,
       D: 32,
     });
   });
 
   it("matches the supplied S through D ranking order", () => {
     expect(tierList.S).toEqual([
-      "cookie0060", "cookie4028", "cookie4026", "cookie0678", "chardonnay", "cookie4010",
-      "cookie4019", "cookie0126", "cookie0181", "cookie0063",
+      "cookie4004", "cookie0210", "cookie0060", "cookie4028", "cookie4026", "cookie0678",
+      "chardonnay", "cookie4010", "cookie4019", "cookie0126", "cookie0181", "cookie0063",
     ]);
     expect(tierList.A).toEqual([
       "cookie4027", "cookie4013", "cookie0672", "cookie0676", "cookie4014",
@@ -41,7 +41,7 @@ describe("combined tier list", () => {
     expect(tierList.C).toEqual([
       "cookie0677", "cookie4012", "cookie0570", "cookie1004", "cookie0048",
       "cookie0573", "cookie0003", "cookie0527", "cookie0511", "cookie0072",
-      "cookie0035", "cookie0053", "cookie0069", "cookie2006",
+      "cookie0035", "cookie0053", "cookie0069", "cookie2006", "cookie0004",
     ]);
     expect(tierList.D).toEqual([
       "cookie0001", "cookie0002", "cookie0007", "cookie0008", "cookie0009", "cookie0010", "cookie0011", "cookie0012",
