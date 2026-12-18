@@ -12014,7 +12014,16 @@
     "Wave Drop": "หยดคลื่น",
     "Chain receivers gain Skill Amp": "เพิ่มขยายสกิลให้เพื่อนร่วมทีมที่ได้รับซินเนอร์จี้ผูกมัด",
     "Shields allies at the start of battle": "มอบเกราะป้องกันให้เพื่อนร่วมทีมเมื่อเริ่มการต่อสู้",
-    "Cinnamon Cookie": "คุกกี้รสซินนามอน"
+    "Cinnamon Cookie": "คุกกี้รสซินนามอน",
+    "Cyborg Archangel Cookie": "คุกกี้นางฟ้าไซบอร์ก",
+    "Lollipop Cookie": "คุกกี้รสอมยิ้ม",
+    "Some Cookie's Ginger Claus Outfit": "คุกกี้ซานต้าหน้าคุ้นๆ",
+    "SYSTEM: 1004": "SYSTEM: 1004",
+    "Holiday Stocking's Reindeer Hat": "ถุงเท้าซานต้า หมวกรูดอล์ฟ",
+    "Grants Multi-shot synergy": "มอบซินเนอร์จี้ยิงหลายนัด",
+    "Multi-shot receivers gain ATK": "เพิ่มพลังโจมตีของเพื่อนร่วมทีมที่ได้รับซินเนอร์จี้ยิงหลายนัด",
+    "All allies gain Move Speed": "เพิ่มความเร็วการเคลื่อนที่ของเพื่อนร่วมทีมทั้งหมด",
+    "Raises the team ATK buff that scales with the caster’s DEF.": "เพิ่มบัฟพลังโจมตีของทีมที่คำนวณจากพลังป้องกันของผู้ใช้สกิล"
   },
   "origins": {
     "0": "game-localization:DimensionStageSeason.SeasonName.2014075507",
@@ -24027,6 +24036,15 @@
     "Wave Drop": "rea-1.7.002:official-entity-name",
     "Chain receivers gain Skill Amp": "rea-1.7.002:reviewed-effect-summary",
     "Shields allies at the start of battle": "rea-1.7.002:reviewed-effect-summary",
-    "Cinnamon Cookie": "rea-1.8.002:official-entity-name"
+    "Cinnamon Cookie": "rea-1.8.002:official-entity-name",
+    "Cyborg Archangel Cookie": "rea-1.9.002:official-entity-name",
+    "Lollipop Cookie": "rea-1.9.002:official-entity-name",
+    "Some Cookie's Ginger Claus Outfit": "rea-1.9.002:official-entity-name",
+    "SYSTEM: 1004": "rea-1.9.002:official-entity-name",
+    "Holiday Stocking's Reindeer Hat": "rea-1.9.002:official-entity-name",
+    "Grants Multi-shot synergy": "rea-1.9.002:reviewed-effect-summary",
+    "Multi-shot receivers gain ATK": "rea-1.9.002:reviewed-effect-summary",
+    "All allies gain Move Speed": "rea-1.9.002:reviewed-effect-summary",
+    "Raises the team ATK buff that scales with the caster’s DEF.": "rea-1.9.002:reviewed-rune-recommendation"
   }
 }

@@ -12014,7 +12014,16 @@
     "Wave Drop": "波の雫",
     "Chain receivers gain Skill Amp": "連鎖シナジーを受ける味方のスキル増幅が上昇",
     "Shields allies at the start of battle": "戦闘開始時に味方クッキーにシールドを付与",
-    "Cinnamon Cookie": "シナモン味クッキー"
+    "Cinnamon Cookie": "シナモン味クッキー",
+    "Cyborg Archangel Cookie": "大天使サイボーグクッキー",
+    "Lollipop Cookie": "ロリポップ味クッキー",
+    "Some Cookie's Ginger Claus Outfit": "どこか見覚えのあるサンタのクッキー",
+    "SYSTEM: 1004": "SYSTEM：1004",
+    "Holiday Stocking's Reindeer Hat": "トナカイ帽のつぎはぎサンタ靴下",
+    "Grants Multi-shot synergy": "多発シナジーを付与",
+    "Multi-shot receivers gain ATK": "多発シナジーを受ける味方の攻撃力が上昇",
+    "All allies gain Move Speed": "味方全員の移動速度が上昇",
+    "Raises the team ATK buff that scales with the caster’s DEF.": "発動者の防御力に応じた味方の攻撃力バフを強化。"
   },
   "origins": {
     "0": "game-localization:DimensionStageSeason.SeasonName.2014075507",
@@ -24027,6 +24036,15 @@
     "Wave Drop": "rea-1.7.002:official-entity-name",
     "Chain receivers gain Skill Amp": "rea-1.7.002:reviewed-effect-summary",
     "Shields allies at the start of battle": "rea-1.7.002:reviewed-effect-summary",
-    "Cinnamon Cookie": "rea-1.8.002:official-entity-name"
+    "Cinnamon Cookie": "rea-1.8.002:official-entity-name",
+    "Cyborg Archangel Cookie": "rea-1.9.002:official-entity-name",
+    "Lollipop Cookie": "rea-1.9.002:official-entity-name",
+    "Some Cookie's Ginger Claus Outfit": "rea-1.9.002:official-entity-name",
+    "SYSTEM: 1004": "rea-1.9.002:official-entity-name",
+    "Holiday Stocking's Reindeer Hat": "rea-1.9.002:official-entity-name",
+    "Grants Multi-shot synergy": "rea-1.9.002:reviewed-effect-summary",
+    "Multi-shot receivers gain ATK": "rea-1.9.002:reviewed-effect-summary",
+    "All allies gain Move Speed": "rea-1.9.002:reviewed-effect-summary",
+    "Raises the team ATK buff that scales with the caster’s DEF.": "rea-1.9.002:reviewed-rune-recommendation"
   }
 }

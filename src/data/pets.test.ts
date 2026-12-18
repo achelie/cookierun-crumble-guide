@@ -24,6 +24,8 @@ describe("pet catalog", () => {
     expect(pets.find(({ id }) => id === "pet0304")?.effects).toEqual(["All allies gain Knockback Resistance"]);
     expect(pets.find(({ id }) => id === "pet4007")?.effects).toEqual(["Grants Chain synergy", "Chain receivers gain Skill Amp"]);
     expect(pets.find(({ id }) => id === "pet0068")?.effects).toEqual(["Shields allies at the start of battle"]);
+    expect(pets.find(({ id }) => id === "pet4010")?.effects).toEqual(["Grants Multi-shot synergy", "Multi-shot receivers gain ATK"]);
+    expect(pets.find(({ id }) => id === "pet4009")?.effects).toEqual(["All allies gain Move Speed"]);
   });
 
   it("includes the current registered effects", () => {

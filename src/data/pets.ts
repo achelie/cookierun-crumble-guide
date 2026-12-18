@@ -1,7 +1,7 @@
 import type { Rarity } from "./cookies";
 
-// Catalog checked against the local REA 1.8.002 snapshot; see catalog-source.json.
-export const petsUpdatedAt = "2026-12-10";
+// Catalog checked against the local REA 1.9.002 snapshot; see catalog-source.json.
+export const petsUpdatedAt = "2026-12-17";
 
 export type Pet = {
   id: string;
@@ -56,6 +56,8 @@ const effectsById: Partial<Record<string, string[]>> = {
   pet4006: ["All allies gain Damage Reduction"],
   pet4007: ["Grants Chain synergy", "Chain receivers gain Skill Amp"],
   pet0068: ["Shields allies at the start of battle"],
+  pet4010: ["Grants Multi-shot synergy", "Multi-shot receivers gain ATK"],
+  pet4009: ["All allies gain Move Speed"],
 };
 
 const raw = [
@@ -94,6 +96,8 @@ const raw = [
   ["pet4006", "Bubble", "SP"],
   ["pet4007", "Dreamcatcher's Night Sky Suncatcher", "SSR"],
   ["pet0068", "Wave Drop", "SSR"],
+  ["pet4010", "SYSTEM: 1004", "SSR"],
+  ["pet4009", "Holiday Stocking's Reindeer Hat", "R"],
 ] as const;
 
 export const pets: Pet[] = raw.map(([id, name, rarity]) => ({

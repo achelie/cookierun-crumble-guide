@@ -94,6 +94,9 @@ const slugsById: Readonly<Record<string, string>> = {
   cookie0077: "cucumber-cookie",
   cookie4029: "green-broccoli-giant",
   cookie0060: "cinnamon-cookie",
+  cookie4004: "cyborg-archangel-cookie",
+  cookie0210: "lollipop-cookie",
+  cookie0004: "ginger-claus-outfit",
 };
 
 const rankById = new Map(

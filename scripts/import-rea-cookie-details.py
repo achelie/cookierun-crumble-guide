@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
 IMAGE_DIR = PUBLIC / "images/cookie-details"
 LOCALES = ("en", "ja", "ko", "th", "zh-Hant")
-SOURCE_VERSION = "1.8.002"
+SOURCE_VERSION = "1.9.002"
 
 PROMOTION_STATS = (
     ("gradeAttackPointIncreaseMultiplier", "baseAttackPoint", 100, "%"),
@@ -260,6 +260,12 @@ class SkillSource:
                     components = skill_target(self.prefab, character, step, index, child_indices)
                     value = skill_value(prop_type, components, modifier_index, self.modifiers)
                 values_by_step[step] = skill_display(prop_type, value, units, "tstring" in prop["overrideUnit"])
+            # In 1.9.002 the bear jelly no longer has a periodic damage interval.
+            # The skill-property table still contains the obsolete DMG Tick row.
+            if resource_key == "cookie4019" and prop_type == "DAMAGE_PERIOD" and all(
+                value is None for value in values_by_step.values()
+            ):
+                continue
             metrics.append({
                 "id": str(prop["order"]),
                 "group": index,

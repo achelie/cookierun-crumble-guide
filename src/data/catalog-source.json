@@ -1,17 +1,17 @@
 {
-  "version": "1.8.002",
-  "updatedAt": "2026-12-10",
-  "snapshot": "updates/20261210-1.8.002",
+  "version": "1.9.002",
+  "updatedAt": "2026-12-17",
+  "snapshot": "updates/20261217-1.9.002",
   "counts": {
-    "cookies": 91,
-    "pets": 63
+    "cookies": 94,
+    "pets": 65
   },
   "files": {
-    "database/decoded/Cookies.json": "2771d587a8b0a389de1b8af58c7b272b81f1e92d0ce9d8f24ed2759c440d5bb9",
-    "database/decoded/Pets.json": "e490aa74a9a3c5accd3fc1733149e2cec370c201c8ee2da28f1a2a78253e784d",
-    "database/decoded/Skills.json": "6c196ff14ed25df83e4c4c54e0c4727b93aead05761783bd30717aec8df4256b",
-    "database/decoded/Passives.json": "4def03bdb5bc5b5387937a5dbefe3e9d7344cd0c4ced7eda5c6dc70a39e1c668",
-    "database/decoded/PetBattleTeamPassives.json": "6ec961efec9ffee6a5d67d6f0034d6076f51d049a8b5a7a0a73739fc9bcd98f7"
+    "database/decoded/Cookies.json": "6278420a6a7980aafc1be2cd8064a45f2ec8b649275a5c2e83ac0f7135c41ddc",
+    "database/decoded/Pets.json": "e4a20d2da57852ec794121bb9fb0035c7787e3cda3c35308458f78f68eae6f77",
+    "database/decoded/Skills.json": "7bc818ab87093e8d615de6a5e73c710214b1c5d0e09e9dd7ee3b96d6b7f6ecc8",
+    "database/decoded/Passives.json": "84a14cfbd2a32af39631807f3163d7c3d7369914313ae270674041719fd30454",
+    "database/decoded/PetBattleTeamPassives.json": "4d6c46495a033da36c931b60434f69bf3035ca7c59d1e8f0a1838b1f8866c39a"
   },
   "cookies": [
     {
@@ -375,11 +375,85 @@
         "Multi-strike"
       ],
       "skillDescriptionEn": [
-        "Tosses cards at high-CRIT% allies to increase their CRIT DMG and grant Duration Synergy."
+        "Tosses cards at high-CRIT% Ally Cookies to increase their CRIT DMG and grant Duration Synergy."
       ],
       "image": {
         "source": "site/dist/assets/867ddd21ac07c54d63ad09f8.webp",
         "sha256": "be2c02b470c3aae5ab6ec1af4a757be26632e67dd12ae34f348d995402dc481e"
+      }
+    },
+    {
+      "resourceKey": "cookie4004",
+      "names": {
+        "en": "Cyborg Archangel Cookie",
+        "zh-Hant": "大天使賽伯格餅乾",
+        "ko": "대천사이보그 쿠키",
+        "ja": "大天使サイボーグクッキー",
+        "th": "คุกกี้นางฟ้าไซบอร์ก"
+      },
+      "rarity": "TSSR",
+      "element": "Dark",
+      "role": "Ranged",
+      "grantedSynergies": [],
+      "receivedSynergies": [
+        "Multi-shot"
+      ],
+      "skillDescriptionEn": [
+        "Fires mech feathers that track enemies in all directions, dealing damage."
+      ],
+      "image": {
+        "source": "site/dist/assets/49c25884f88b716658c19974.webp",
+        "sha256": "4fd3c2f7a8257fa2adf050af8dbdefe4b1fb099a5dc1f5e12a29c87ef58837e2"
+      }
+    },
+    {
+      "resourceKey": "cookie0210",
+      "names": {
+        "en": "Lollipop Cookie",
+        "zh-Hant": "棒棒糖餅乾",
+        "ko": "롤리팝맛 쿠키",
+        "ja": "ロリポップ味クッキー",
+        "th": "คุกกี้รสอมยิ้ม"
+      },
+      "rarity": "SSR",
+      "element": "Fire",
+      "role": "Support",
+      "grantedSynergies": [
+        "Projectile Speed"
+      ],
+      "receivedSynergies": [
+        "Duration"
+      ],
+      "skillDescriptionEn": [
+        "Tosses teddy bears to increase allies' ATK and grant Projectile Speed Synergy.\nTeddy bears will move from ally to ally for the extent of their duration."
+      ],
+      "image": {
+        "source": "site/dist/assets/dcb40723be73421df1ee26e8.webp",
+        "sha256": "eceb37f21a648b100aca0c80260fe712a332fc9e4cfaa4b4ac656e17051803b9"
+      }
+    },
+    {
+      "resourceKey": "cookie0004",
+      "names": {
+        "en": "Some Cookie's Ginger Claus Outfit",
+        "zh-Hant": "有點眼熟的聖誕老人餅乾",
+        "ko": "어딘지 익숙한 산타복장 쿠키",
+        "ja": "どこか見覚えのあるサンタのクッキー",
+        "th": "คุกกี้ซานต้าหน้าคุ้นๆ"
+      },
+      "rarity": "C",
+      "element": "Water",
+      "role": "Charge",
+      "grantedSynergies": [],
+      "receivedSynergies": [
+        "Area"
+      ],
+      "skillDescriptionEn": [
+        "Charges forward, gifts in hand, knocking back enemies in path and dealing damage."
+      ],
+      "image": {
+        "source": "site/dist/assets/6ba1455644fe59cdfe9b2caf.webp",
+        "sha256": "d3428d9b06cf4a528097dd0ac03474fc0aaabfa55cf9659127f3465cd788c2cb"
       }
     }
   ],
@@ -498,7 +572,7 @@
         "id": 1655330825,
         "descriptions": {
           "en": "Ally Chain Synergy <color>+1</color>, Chain Synergy Receiving Ally Skill AMP <color>+7%</color>",
-          "ja": "味方の連鎖シナジー<color>+1</color>/連鎖シナジーを受ける味方のスキル増幅<color>7%</color>増加",
+          "ja": "味方の連鎖シナジー<color>+1</color>\n連鎖シナジーを受ける味方のスキル増幅<color>7%</color>増加",
           "ko": "아군 연쇄 시너지 <color>+1</color>, 연쇄 시너지를 받는 아군 스킬증폭 <color>7%</color> 증가",
           "th": "ซินเนอร์จี้ผูกมัดของเพื่อนร่วมทีม <color>+1</color>, ขยายสกิลของเพื่อนร่วมทีมที่ได้รับซินเนอร์จี้ผูกมัดเพิ่ม <color>7%</color>",
           "zh-Hant": "我方連鎖綜效<color>+1</color>、獲得連鎖綜效的我方技能增幅+<color>7%</color>"
@@ -532,6 +606,56 @@
       "image": {
         "source": "site/dist/assets/fd3318c99b8d05e3e5e8ea23.webp",
         "sha256": "a4e5fc4bb7f7d989c0c47691f7a35b884d920e032ef8fc5143901313b831bb76"
+      }
+    },
+    {
+      "resourceKey": "pet4010",
+      "names": {
+        "en": "SYSTEM: 1004",
+        "zh-Hant": "SYSTEM: 1004",
+        "ko": "SYSTEM: 1004",
+        "ja": "SYSTEM：1004",
+        "th": "SYSTEM: 1004"
+      },
+      "rarity": "SSR",
+      "basePassive": {
+        "id": 1768026044,
+        "descriptions": {
+          "en": "Ally Volley Synergy <color>+1</color>, Volley Synergy Receiving Ally ATK <color>+10%</color>",
+          "ja": "味方多発シナジー<color>+1</color>\n多発シナジーを受ける味方の攻撃力<color>10%</color>増加",
+          "ko": "아군 다발 시너지 <color>+1</color>, 다발 시너지를 받는 아군 공격력 <color>10%</color> 증가",
+          "th": "ซินเนอร์จี้ยิงหลายนัดของเพื่อนร่วมทีม <color>+1</color>, เพิ่มพลังโจมตีของเพื่อนร่วมทีมที่ได้รับซินเนอร์จี้ยิงหลายนัด <color>10%</color>",
+          "zh-Hant": "我方多重綜效<color>+1</color>、獲得多重綜效的我方攻擊力+<color>10%</color>"
+        }
+      },
+      "image": {
+        "source": "site/dist/assets/e101e72d672c6ad575fa03a5.webp",
+        "sha256": "36c2f94a91f526d5baee836d7e9753a8288a7162722356dc667614647f69cdcb"
+      }
+    },
+    {
+      "resourceKey": "pet4009",
+      "names": {
+        "en": "Holiday Stocking's Reindeer Hat",
+        "zh-Hant": "馴鹿帽聖誕襪",
+        "ko": "루돌프 모자를 쓴 산타양말",
+        "ja": "トナカイ帽のつぎはぎサンタ靴下",
+        "th": "ถุงเท้าซานต้า หมวกรูดอล์ฟ"
+      },
+      "rarity": "R",
+      "basePassive": {
+        "id": 1656828141,
+        "descriptions": {
+          "en": "Ally Cookie Mov SPD +<color>1</color>",
+          "ja": "味方クッキーの移動速度<color>1</color>増加",
+          "ko": "아군 쿠키 이동속도 <color>1</color> 증가",
+          "th": "เพิ่มความเร็วการเคลื่อนที่เพื่อนร่วมทีม <color>1</color>",
+          "zh-Hant": "我方餅乾移動速度+<color>1</color>"
+        }
+      },
+      "image": {
+        "source": "site/dist/assets/72954922e6cf96b6553090fd.webp",
+        "sha256": "d9db4a20e2130e79a964bd090ad09e635a5913bdf1fb76f2b16d2c89b4bb5fc0"
       }
     }
   ]

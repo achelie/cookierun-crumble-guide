@@ -1,6 +1,6 @@
 export const rarities = ["TSSR", "SSR", "SP", "SR", "R", "U", "C"] as const;
-// Catalog checked against the local REA 1.8.002 snapshot; see catalog-source.json.
-export const cookiesUpdatedAt = "2026-12-10";
+// Catalog checked against the local REA 1.9.002 snapshot; see catalog-source.json.
+export const cookiesUpdatedAt = "2026-12-17";
 export type Rarity = (typeof rarities)[number];
 
 export const elements = ["Fire", "Water", "Grass", "Light", "Dark"] as const;
@@ -161,6 +161,9 @@ export const cookies: Cookie[] = [
   { id: "cookie0077", name: "Cucumber Cookie", rarity: "SR", image: "/images/cookies/cookie0077.webp", element: "Grass", role: "Defense", grantedSynergies: [], receivedSynergies: ["Duration"], buffs: ["DEF Down", "Move Speed Down"] },
   { id: "cookie4029", name: "Muscle Cookie's Green Broccoli Giant", rarity: "SR", image: "/images/cookies/cookie4029.webp", element: "Grass", role: "Support", grantedSynergies: ["Projectile Speed"], receivedSynergies: ["Area"], buffs: ["Healing"] },
   { id: "cookie0060", name: "Cinnamon Cookie", rarity: "SSR", image: "/images/cookies/cookie0060.webp", element: "Fire", role: "Ranged", grantedSynergies: ["Duration"], receivedSynergies: ["Multi-strike"], buffs: ["CRIT DMG Up"] },
+  { id: "cookie4004", name: "Cyborg Archangel Cookie", rarity: "TSSR", image: "/images/cookies/cookie4004.webp", element: "Dark", role: "Ranged", grantedSynergies: [], receivedSynergies: ["Multi-shot"], buffs: [] },
+  { id: "cookie0210", name: "Lollipop Cookie", rarity: "SSR", image: "/images/cookies/cookie0210.webp", element: "Fire", role: "Support", grantedSynergies: ["Projectile Speed"], receivedSynergies: ["Duration"], buffs: ["ATK Up"] },
+  { id: "cookie0004", name: "Some Cookie's Ginger Claus Outfit", rarity: "C", image: "/images/cookies/cookie0004.webp", element: "Water", role: "Charge", grantedSynergies: [], receivedSynergies: ["Area"], buffs: [] },
 ];
 
 export const cookieById = new Map(cookies.map((cookie) => [cookie.id, cookie]));

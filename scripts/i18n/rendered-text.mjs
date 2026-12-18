@@ -10,7 +10,7 @@ const retainedTerms=[
  'PvP','PvE','AoE','AOE','AFK','F2P','ATK','DEF','HP','EXP','FAQ','TSSR','SSR','SP','SR','CRIT',
  'URL','CSV','JSON','PNG','IP','ID','EEA','KST','MID','EPIC','ETERNAL','MAGIC','RARE',
  'Power','Accuracy','Focus','Miss','Redberry','Twisted','Super','Upgrade','Break','Plating','Epic','Excellent','Magic','DOWN','UP','OK','Dr.','Free to Play','Arena','vs','referrer',
- 'Cookie','www.cookieruncrumbles.com',
+ 'Cookie','www.cookieruncrumbles.com','SYSTEM: 1004','SYSTEM：1004',
  'Cost=max(0,base cost−trunc(base cost×total discount/100))',
  'BasisPoint','BasisPoints','CombatPropertyCalculates','ConstellationUnlocks','LinkBonuss','LinkSuffleCosts',
  'StatBoosts','StellarLinkPage','gameBoostValues','GetNextGrade','Prefab','LDPlayer',
